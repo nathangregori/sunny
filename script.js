@@ -1,5 +1,6 @@
 const navToggle = document.querySelector(".nav-toggle");
 const navMenu = document.querySelector(".nav-menu");
+const navLinks = document.querySelectorAll(".nav-menu a");
 
 navToggle?.addEventListener("click", () => {
   navMenu?.classList.toggle("is-open");
@@ -13,6 +14,13 @@ document.addEventListener("click", (event) => {
   if (!isClickInside) {
     navMenu.classList.remove("is-open");
   }
+});
+
+// Close menu when clicking a nav link
+navLinks.forEach(link => {
+  link.addEventListener("click", () => {
+    navMenu?.classList.remove("is-open");
+  });
 });
 
 // KPI Counter Animation - Wait for DOM to be fully loaded

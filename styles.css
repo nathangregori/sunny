@@ -24,12 +24,42 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
   margin: 0;
   min-height: 100vh;
   background: var(--bg);
   color: var(--white);
   padding-top: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Ensure all images are responsive */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Better button and link touch targets on mobile */
+button,
+a {
+  touch-action: manipulation;
+}
+
+/* Prevent text size adjustment on mobile */
+@media (max-width: 768px) {
+  body {
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
 }
 
 .nav {
@@ -102,7 +132,7 @@ body {
 }
 
 .nav-toggle {
-  display: none;
+  display: none !important;
   flex-direction: column;
   justify-content: center;
   gap: 6px;
@@ -183,6 +213,13 @@ body {
   overflow: hidden;
 }
 
+@media (max-width: 768px) {
+  .hero {
+    background-attachment: scroll;
+    background-position: center center;
+  }
+}
+
 /* Streamer info card - top left */
 .streamer-info {
   position: fixed;
@@ -191,7 +228,7 @@ body {
   display: flex;
   gap: 12px;
   align-items: flex-start;
-  z-index: 11;
+  z-index: 9;
 }
 
 .streamer-info__avatar-section {
@@ -585,7 +622,7 @@ body {
 /* Gift notifications - bottom left */
 .gift-notifications {
   position: absolute;
-  bottom: 180px;
+  bottom: 170px;
   left: 20px;
   display: flex;
   flex-direction: column;
@@ -693,7 +730,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 10px;
   z-index: 6;
   max-width: 420px;
 }
@@ -797,9 +834,9 @@ body {
   bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  width: 100%;
+  width: calc(100% - 40px);
   max-width: 1200px;
-  padding: 12px 20px;
+  padding: 0;
   z-index: 5;
 }
 
@@ -962,49 +999,57 @@ body {
 @media (max-width: 768px) {
   .nav__inner {
     padding: 0 20px;
-    justify-content: flex-start;
+    justify-content: flex-end;
   }
 
   .nav-toggle {
-    display: flex;
+    display: none !important;
   }
 
   .nav-menu {
-    position: absolute;
-    top: 76px;
-    left: 50%;
-    transform: translateX(-50%) translateY(-12px);
-    flex-direction: column;
-    gap: 16px;
-    background: rgba(0, 0, 0, 0.95);
-    border: 1px solid #151515;
-    border-radius: 20px;
-    padding: 24px;
-    width: calc(100% - 40px);
-    max-width: 400px;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-  }
-
-  .nav-menu.is-open {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateX(-50%) translateY(0);
-  }
-
-  .nav-menu a {
-    text-align: center;
+    display: none !important;
   }
 
   .nav-cta {
-    padding: 14px 32px;
-    font-size: 13px;
+    padding: 12px 24px;
+    font-size: 12px;
+    position: absolute;
+    right: 20px;
+    top: 20px;
   }
 
   .streamer-info {
-    top: 8px;
+    top: 20px;
     left: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav__inner {
+    padding: 0 16px;
+    justify-content: flex-end;
+  }
+
+  .nav-menu {
+    display: none !important;
+  }
+
+  .nav-cta {
+    padding: 10px 18px;
+    font-size: 11px;
+    position: absolute;
+    right: 16px;
+    top: 20px;
+  }
+
+  .nav-toggle {
+    display: none !important;
+  }
+
+  .streamer-info {
+    top: 20px;
+    left: 16px;
+    gap: 10px;
   }
 
   .avatar-circle {
@@ -1023,6 +1068,46 @@ body {
   .streamer-viewers {
     font-size: 12px;
   }
+}
+
+@media (max-width: 480px) {
+  .streamer-info {
+    top: 20px;
+    left: 12px;
+    gap: 8px;
+  }
+
+  .avatar-circle {
+    width: 48px;
+    height: 48px;
+  }
+
+  .live-badge {
+    bottom: -10px;
+    left: -6px;
+    padding: 4px 10px;
+  }
+
+  .live-badge svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .live-badge span {
+    font-size: 11px;
+  }
+
+  .streamer-name {
+    font-size: 14px;
+  }
+
+  .streamer-message {
+    font-size: 12px;
+  }
+
+  .streamer-viewers {
+    font-size: 11px;
+  }
 
   .interaction-bar__inner {
     gap: 8px;
@@ -1036,15 +1121,19 @@ body {
   }
 
   .chat-input {
-    max-width: 50%;
+    max-width: 100%;
+    flex: 1;
+    min-width: 0;
   }
 
   .chat-input input {
     font-size: 0.85rem;
+    height: 32px;
+    padding: 0 12px;
   }
 
   .gift-notifications {
-    bottom: 140px;
+    bottom: 160px;
     left: 15px;
     max-width: 340px;
     gap: 6px;
@@ -1068,7 +1157,7 @@ body {
     bottom: 120px;
     left: 15px;
     max-width: 340px;
-    gap: 6px;
+    gap: 12px;
   }
 
   .comment-bubble {
@@ -1087,9 +1176,58 @@ body {
   }
 }
 
+@media (max-width: 480px) {
+  .gift-notifications {
+    bottom: 130px;
+    left: 12px;
+    right: 12px;
+    max-width: calc(100% - 24px);
+  }
+
+  .gift-toast {
+    padding: 10px 12px;
+    border-radius: 18px;
+    gap: 10px;
+  }
+
+  .gift-toast__avatar {
+    width: 32px;
+    height: 32px;
+  }
+
+  .gift-toast__message {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .viewer-comments {
+    bottom: 80px;
+    left: 12px;
+    right: 12px;
+    max-width: calc(100% - 24px);
+    gap: 16px;
+  }
+
+  .comment-bubble {
+    padding: 8px 12px;
+    border-radius: 16px;
+    gap: 8px;
+  }
+
+  .comment-avatar {
+    width: 22px;
+    height: 22px;
+  }
+
+  .comment-text {
+    font-size: 12px;
+  }
+}
+
 @media (max-width: 600px) {
   .hero {
     min-height: 700px;
+    padding: 20px 16px 40px;
   }
 
   .streamer-card,
@@ -1102,6 +1240,32 @@ body {
     flex-direction: column;
     align-items: flex-start;
     gap: 6px;
+  }
+
+  .interaction-bar {
+    bottom: 12px;
+    padding: 8px 12px;
+  }
+
+  .interaction-bar__inner {
+    gap: 6px;
+    padding: 6px 8px;
+  }
+
+  .action-icons {
+    gap: 6px;
+  }
+
+  .bag-icon,
+  .action-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .bag-icon svg,
+  .action-btn svg {
+    width: 16px;
+    height: 16px;
   }
 }
 
@@ -1559,6 +1723,14 @@ body {
     margin-bottom: 60px;
   }
 
+  .experience-label {
+    font-size: 12px;
+  }
+
+  .experience-education {
+    font-size: 13px;
+  }
+
   .intro-main {
     font-size: 16px;
   }
@@ -1599,6 +1771,37 @@ body {
   }
 }
 
+@media (max-width: 480px) {
+  .experience-container {
+    padding: 50px 20px;
+  }
+
+  .experience-title {
+    font-size: 32px;
+  }
+
+  .experience-header {
+    margin-bottom: 50px;
+  }
+
+  .company-name {
+    font-size: 18px;
+  }
+
+  .role-title {
+    font-size: 12px;
+  }
+
+  .date-range {
+    font-size: 13px;
+  }
+
+  .experience-details li {
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
 /* About Me Section - Editorial Layout */
 .about-me-section {
   width: 100%;
@@ -1613,7 +1816,7 @@ body {
   padding: 0 80px;
   display: flex;
   flex-direction: column;
-  gap: 60px;
+  gap: 30px;
 }
 
 .about-content-row {
@@ -1841,7 +2044,7 @@ body {
 @media (max-width: 1200px) {
   .about-me-container {
     padding: 0 60px;
-    gap: 60px;
+    gap: 10px;
   }
 
   .about-me-left {
@@ -1937,7 +2140,7 @@ body {
 
   .about-me-container {
     padding: 0 24px;
-    gap: 48px;
+    gap: 24px;
   }
 
   .about-main-title {
@@ -1976,12 +2179,40 @@ body {
 }
 
 @media (max-width: 480px) {
+  .about-me-section {
+    padding: 50px 0;
+  }
+
+  .about-me-container {
+    padding: 0 16px;
+    gap: 20px;
+  }
+
   .about-main-title {
-    font-size: 40px;
+    font-size: 36px;
   }
 
   .about-name {
     font-size: 28px;
+  }
+
+  .about-label {
+    font-size: 12px;
+  }
+
+  .about-signature {
+    font-size: 20px;
+    margin-bottom: 28px;
+  }
+
+  .about-text p {
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .about-right-header {
+    margin-bottom: 28px;
   }
 
   .about-right-title {
@@ -1989,11 +2220,36 @@ body {
   }
 
   .about-gallery {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 32px;
   }
 
   .gallery-large {
+    grid-column: span 2;
+  }
+
+  .gallery-medium,
+  .gallery-small {
     grid-column: span 1;
+  }
+
+  .about-kpi-block {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding-top: 0;
+  }
+
+  .kpi-item {
+    padding: 24px 20px;
+  }
+
+  .kpi-number {
+    font-size: 32px;
+  }
+
+  .kpi-label {
+    font-size: 12px;
   }
 }
 
@@ -2008,6 +2264,12 @@ body {
   border-top: 1px solid #EDEDED;
   padding: 0;
   position: relative;
+}
+
+@media (max-width: 1024px) {
+  .portfolio-section {
+    background-attachment: scroll;
+  }
 }
 
 .portfolio-section::before {
@@ -2211,8 +2473,17 @@ body {
 }
 
 @media (max-width: 768px) {
-  .portfolio-section {
-    padding: 60px 24px;
+  .portfolio-header-wrapper {
+    padding: 50px 24px 0px;
+    min-height: 25vh;
+  }
+
+  .portfolio-main-title {
+    font-size: 56px;
+  }
+
+  .portfolio-container {
+    padding: 30px 24px 80px;
   }
 
   .portfolio-title {
@@ -2235,9 +2506,30 @@ body {
 }
 
 @media (max-width: 480px) {
+  .portfolio-header-wrapper {
+    padding: 40px 16px 0px;
+    min-height: 20vh;
+  }
+
+  .portfolio-main-title {
+    font-size: 48px;
+  }
+
+  .portfolio-container {
+    padding: 24px 16px 60px;
+  }
+
   .portfolio-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .portfolio-frame {
+    padding: 16px;
+  }
+
+  .portfolio-caption {
+    font-size: 9px;
   }
 }
 
@@ -2386,10 +2678,11 @@ body {
 @media (max-width: 768px) {
   .contact-section {
     padding: 60px 24px;
+    min-height: 80vh;
   }
 
   .contact-tagline {
-    font-size: 11px;
+    font-size: 13px;
     margin-bottom: 40px;
   }
 
@@ -2420,21 +2713,121 @@ body {
 }
 
 @media (max-width: 480px) {
+  .contact-section {
+    padding: 50px 16px;
+    min-height: 70vh;
+  }
+
+  .contact-tagline {
+    font-size: 12px;
+    margin-bottom: 30px;
+  }
+
   .headline-line {
     font-size: clamp(2.5rem, 18vw, 4rem);
+    line-height: 1;
   }
 
   .contact-circle {
-    width: 140px;
-    height: 140px;
+    width: 130px;
+    height: 130px;
   }
 
   .circle-text {
-    font-size: 11px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+  }
+
+  .contact-headline-wrapper {
+    margin-bottom: 50px;
   }
 
   .contact-socials {
-    gap: 24px;
-    flex-direction: column;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .social-link {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+}
+
+/* Landscape mobile optimizations */
+@media (max-height: 600px) and (orientation: landscape) {
+  .hero {
+    min-height: 100vh;
+    padding: 16px 24px 32px;
+  }
+
+  .streamer-info {
+    top: 20px;
+    left: 12px;
+    transform: scale(0.85);
+    transform-origin: top left;
+  }
+
+  .interaction-bar {
+    bottom: 12px;
+  }
+
+  .gift-notifications {
+    bottom: 90px;
+    transform: scale(0.9);
+    transform-origin: bottom left;
+  }
+
+  .viewer-comments {
+    bottom: 56px;
+    transform: scale(0.9);
+    transform-origin: bottom left;
+  }
+
+  .nav {
+    height: 60px;
+  }
+
+  .contact-section {
+    min-height: 100vh;
+    padding: 40px 24px;
+  }
+
+  .contact-headline-wrapper {
+    margin-bottom: 40px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .nav-cta {
+    padding: 8px 16px;
+    font-size: 10px;
+  }
+
+  .streamer-info {
+    left: 8px;
+    top: 4px;
+  }
+
+  .avatar-circle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .about-main-title {
+    font-size: 32px;
+  }
+
+  .about-name {
+    font-size: 24px;
+  }
+
+  .kpi-number {
+    font-size: 28px;
+  }
+
+  .headline-line {
+    font-size: 2.5rem !important;
   }
 }
