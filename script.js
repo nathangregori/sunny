@@ -221,5 +221,51 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Video Modal for About Me videos
+  const videoFrames = document.querySelectorAll('.about-video-frame');
+  const videoModal = document.querySelector('.video-modal');
+  const videoModalVideo = videoModal?.querySelector('.video-modal__video');
+  const videoModalClose = videoModal?.querySelector('.video-modal__close');
+
+  const openVideoModal = (src) => {
+    if (!videoModal || !videoModalVideo || !src) return;
+    videoModalVideo.src = src;
+    videoModal.classList.add('is-open');
+    videoModal.setAttribute('aria-hidden', 'false');
+  };
+
+  const closeVideoModal = () => {
+    if (!videoModal || !videoModalVideo) return;
+    videoModal.classList.remove('is-open');
+    videoModal.setAttribute('aria-hidden', 'true');
+    videoModalVideo.pause();
+    videoModalVideo.removeAttribute('src');
+  };
+
+  videoFrames.forEach(frame => {
+    const video = frame.querySelector('video');
+    if (!video) return;
+
+    frame.style.cursor = 'pointer';
+    frame.addEventListener('click', () => {
+      const src = video.currentSrc || video.getAttribute('src');
+      openVideoModal(src);
+    });
+  });
+
+  videoModalClose?.addEventListener('click', closeVideoModal);
+
+  videoModal?.addEventListener('click', (event) => {
+    if (event.target === videoModal) {
+      closeVideoModal();
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      closeVideoModal();
+    }
+  });
 });
 
